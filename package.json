@@ -1,0 +1,84 @@
+{
+  "agentConfig": {
+    "pluginParameters": {
+      "JULIE_API_BASE_URL": {
+        "defaultValue": "https://juliesecuritynetwork.com",
+        "description": "Julie Security Network API base URL. No API key is required; 10 free single checks per UTC day per caller, then $0.01 via x402.",
+        "sensitive": false,
+        "type": "string"
+      },
+      "JULIE_API_TIMEOUT_MS": {
+        "defaultValue": "10000",
+        "description": "Request timeout in milliseconds for Julie API calls. On timeout the check fails closed (not verified, do not trade).",
+        "sensitive": false,
+        "type": "string"
+      },
+      "JULIE_SESSION_KEY": {
+        "description": "Optional X-Session-Key from a paid Julie pass, for checks beyond the free tier. This is not a wallet key. The plugin never holds a private key and never autopays; without a session key it fails closed on HTTP 402.",
+        "sensitive": true,
+        "type": "string"
+      }
+    },
+    "pluginType": "elizaos:plugin:1.0.0"
+  },
+  "author": "Demetrius James (Julie Security Network)",
+  "bugs": {
+    "url": "https://github.com/demetriusrjames-png/plugin-julie-security/issues"
+  },
+  "description": "Julie Security Network pre-swap honeypot/quarantine gate for elizaOS agents: audit a token contract (PROCEED/WARN/BLOCK) before trading. 10 free checks/day, then $0.01 via x402. No autopay, no private keys, fails closed.",
+  "devDependencies": {
+    "@elizaos/core": "^1.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "images",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://juliesecuritynetwork.com",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugins",
+    "plugin",
+    "honeypot",
+    "rug-check",
+    "token-safety",
+    "pre-swap",
+    "x402",
+    "base",
+    "solana",
+    "security"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "plugin-julie-security",
+  "peerDependencies": {
+    "@elizaos/core": "^1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/demetriusrjames-png/plugin-julie-security"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm --external @elizaos/core && tsc -p tsconfig.build.json",
+    "build:js-only": "bun build src/index.ts --outdir dist --target node --format esm --external @elizaos/core",
+    "test": "node --test __tests__/*.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "1.0.0",
+  "packageType": "plugin"
+}
